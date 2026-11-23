@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>E-Canteen FILKOM UB</title>
+  <style>
+    :root {
+      --bg-app: #eef5f4;
+      --bg-surface: #ffffff;
+      --bg-soft: #e3f1ef;
+      --bg-soft-orange: #fff2e6;
+      --text-main: #153236;
+      --text-muted: #5b777b;
+      --primary: #2b8a88;
+      --primary-dark: #1f6b69;
+      --primary-light: #d7eeeb;
+      --accent: #f08237;
+      --accent-dark: #d66b20;
+      --border: #cfe2df;
+      --success: #248a5b;
+      --danger: #cf4b4b;
+      --shadow: 0 10px 28px rgba(21, 50, 54, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .topbar {
+      height: 58px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .icon-btn.accent {
+      background: var(--bg-soft-orange);
+      border-color: #f8cfa8;
+      color: var(--accent-dark);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px 16px;
+    }
+
+    .bottom-nav {
+      height: 64px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--primary-dark);
+      background: var(--bg-soft);
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      top: 9px;
+      right: 26%;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #d7eeeb 0%, #fff2e6 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-teal {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-orange {
+      background: var(--bg-soft-orange);
+      color: var(--accent-dark);
+    }
+
+    .badge-red {
+      background: #fde8e8;
+      color: var(--danger);
+    }
+
+    .badge-green {
+      background: #e1f6ec;
+      color: var(--success);
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f9fcfc;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .row-gap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .menu-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn.add {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #c7d6d4;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* QR Code 21x21 bergaya QR asli */
+    .qr-box {
+      background: #f8fcfb;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .qr-frame {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 10px auto;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(21, 50, 54, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-matrix {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(21, 1fr);
+      grid-template-rows: repeat(21, 1fr);
+      gap: 0;
+    }
+
+    .qr-cell {
+      width: 100%;
+      height: 100%;
+    }
+
+    .qr-cell.on {
+      background: #122629;
+    }
+
+    .qr-cell.off {
+      background: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .price {
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .list-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    const formatRp = (num) => "Rp" + Number(num || 0).toLocaleString("id-ID");
+
+    const state = {
+      screen: "login",
+      loginRole: "buyer",
+      buyerTab: "home",
+      vendorTab: "queue",
+
+      selectedTenantId: null,
+      showCartModal: false,
+      showQrScanner: false,
+
+      buyerSearch: "",
+      buyerCategory: "Semua",
+      vendorQueueFilter: "Masuk",
+      vendorStockSearch: "",
+      vendorStockCategory: "Semua",
+      manualQrInput: "",
+      scannedOrderId: null,
+
+      buyer: {
+        name: "Muhammad Alghifari Putra",
+        nim: "255150207111076",
+        email: "algip@student.ub.ac.id"
+      },
+      vendor: {
+        tenantName: "Kantin Mbak Yanti",
+        location: "Lantai 1 • Gedung FILKOM UB",
+        hours: "07.00 - 16.00 WIB",
+        isOpen: true,
+        completedToday: 24
+      },
+
+      tenants: [
+        {
+          id: "t1",
+          name: "Kantin Mbak Yanti",
+          building: "Gedung FILKOM Lt. 1",
+          eta: "10-15 mnt",
+          rating: "4.9",
+          tag: "Paling Laris"
+        },
+        {
+          id: "t2",
+          name: "Warung Teh & Kopi Kampus",
+          building: "Selasar Kantin UB",
+          eta: "5-8 mnt",
+          rating: "4.8",
+          tag: "Cepat Saji"
+        },
+        {
+          id: "t3",
+          name: "Dapur Mahasiswa Sehat",
+          building: "Gedung FILKOM Lt. 2",
+          eta: "12-18 mnt",
+          rating: "4.7",
+          tag: "Hemat"
+        }
+      ],
+
+      menus: [
+        {
+          id: "m1",
+          tenantId: "t1",
+          name: "Nasi Ayam Geprek",
+          category: "Makanan Berat",
+          price: 15000,
+          emoji: "🍗",
+          available: true
+        },
+        {
+          id: "m2",
+          tenantId: "t1",
+          name: "Mie Goreng Spesial",
+          category: "Makanan Berat",
+          price: 13000,
+          emoji: "🍜",
+          available: true
+        },
+        {
+          id: "m3",
+          tenantId: "t1",
+          name: "Es Teh Manis",
+          category: "Minuman",
+          price: 5000,
+          emoji: "🧊",
+          available: true
+        },
+        {
+          id: "m4",
+          tenantId: "t2",
+          name: "Es Kopi Susu Gula Aren",
+          category: "Minuman",
+          price: 12000,
+          emoji: "🥤",
+          available: true
+        },
+        {
+          id: "m5",
+          tenantId: "t2",
+          name: "Roti Bakar Cokelat Keju",
+          category: "Makanan Berat",
+          price: 11000,
+          emoji: "🍞",
+          available: true
+        },
+        {
+          id: "m6",
+          tenantId: "t3",
+          name: "Rice Bowl Ayam Teriyaki",
+          category: "Makanan Berat",
+          price: 17000,
+          emoji: "🥗",
+          available: true
+        }
+      ],
+
+      cart: {},
+      checkoutNote: "",
+      checkoutPickup: "Takeaway",
+
+      orders: [
+        {
+          id: "#UB-8821",
+          buyerName: "Muhammad Alghifari Putra",
+          nim: "255150207111076",
+          tenantId: "t1",
+          tenantName: "Kantin Mbak Yanti",
+          pickup: "Takeaway",
+          status: "Masuk",
+          items: [
+            { name: "Nasi Ayam Geprek", qty: 1, price: 15000, note: "Pedas" },
+            { name: "Es Teh Manis", qty: 1, price: 5000, note: "" }
+          ],
+          total: 20000,
+          time: "10:02 WIB"
+        },
+        {
+          id: "#UB-8822",
+          buyerName: "Dhaffa Pratama",
+          nim: "255150207111042",
+          tenantId: "t1",
+          tenantName: "Kantin Mbak Yanti",
+          pickup: "Makan di Tempat",
+          status: "Dimasak",
+          items: [
+            { name: "Mie Goreng Spesial", qty: 1, price: 13000, note: "Tidak terlalu asin" }
+          ],
+          total: 13000,
+          time: "09:54 WIB"
+        }
+      ],
+
+      toastMsg: ""
+    };
+
+    function showToast(msg) {
+      state.toastMsg = msg;
+      render();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        state.toastMsg = "";
+        render();
+      }, 2400);
+    }
+
+    // Generator matriks QR 21x21 dengan finder pattern, timing pattern, dan data hash
+    function generateQrPattern(seedStr) {
+      const size = 21;
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function drawFinder(topR, leftC) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = topR + r;
+            const cc = leftC + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            if (r === -1 || r === 7 || c === -1 || c === 7) {
+              grid[rr][cc] = false; // quiet separator
+            } else if (r === 0 || r === 6 || c === 0 || c === 6) {
+              grid[rr][cc] = true; // outer frame
+            } else if (r >= 2 && r <= 4 && c >= 2 && c <= 4) {
+              grid[rr][cc] = true; // inner center block
+            } else {
+              grid[rr][cc] = false;
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Timing lines (baris 6 & kolom 6)
+      for (let i = 8; i < size - 8; i++) {
+        const bit = i % 2 === 0;
+        grid[6][i] = bit;
+        reserved[6][i] = true;
+        grid[i][6] = bit;
+        reserved[i][6] = true;
+      }
+
+      // Alignment square kecil di (16, 16)
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const rr = 16 + r;
+          const cc = 16 + c;
+          reserved[rr][cc] = true;
+          grid[rr][cc] = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+        }
+      }
+
+      // PRNG multi-seed agar pola data padat menyerupai QR asli
+      let s1 = 0x811c9dc5;
+      let s2 = 0x9e3779b9;
+      for (let i = 0; i < seedStr.length; i++) {
+        const ch = seedStr.charCodeAt(i);
+        s1 = Math.imul(s1 ^ ch, 0x01000193) >>> 0;
+        s2 = Math.imul(s2 + ch + i * 17, 0x85ebca6b) >>> 0;
+      }
+
+      function nextBit(idx) {
+        s1 ^= s1 << 13;
+        s1 ^= s1 >>> 17;
+        s1 ^= s1 << 5;
+        s1 >>>= 0;
+
+        s2 = (Math.imul(s2, 1664525) + 1013904223) >>> 0;
+        const mix = (s1 ^ (s2 >>> 1) ^ (idx * 2654435761)) >>> 0;
+        return ((mix >>> (idx % 24)) & 1) === 1;
+      }
+
+      const cells = [];
+      let idx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!reserved[r][c]) {
+            grid[r][c] = nextBit(idx++);
+          }
+          cells.push(grid[r][c]);
+        }
+      }
+
+      return cells;
+    }
+
+    function getCartCount() {
+      return Object.values(state.cart).reduce((acc, item) => acc + item.qty, 0);
+    }
+
+    function getCartTotal() {
+      return Object.entries(state.cart).reduce((sum, [menuId, item]) => {
+        const menu = state.menus.find((m) => m.id === menuId);
+        return sum + (menu ? menu.price * item.qty : 0);
+      }, 0);
+    }
+
+    function renderLogin() {
+      const isBuyer = state.loginRole === "buyer";
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <div>
+              <div class="topbar-title">E-Canteen FILKOM UB</div>
+              <div class="topbar-sub">Kantin Digital Kampus</div>
+            </div>
+          </div>
+          <span class="badge badge-teal">UB SSO</span>
+        </div>
+
+        <div class="scroll-content">
+          <div class="hero-box">
+            <span class="badge badge-orange" style="margin-bottom:8px;">FILKOM UB</span>
+            <h2 style="font-size:20px;margin-bottom:4px;">${isBuyer ? "Masuk Pembeli" : "Masuk Penjual Tenant"}</h2>
+            <p class="muted">${isBuyer ? "Pesan makanan & minuman kantin tanpa antre panjang." : "Kelola antrean pesanan, stok menu, dan verifikasi QR."}</p>
+          </div>
+
+          <div class="role-switch">
+            <button class="role-btn ${isBuyer ? "active" : ""}" onclick="setLoginRole('buyer')">Pembeli</button>
+            <button class="role-btn ${!isBuyer ? "active" : ""}" onclick="setLoginRole('vendor')">Penjual</button>
+          </div>
+
+          <div class="card">
+            <div class="field-group">
+              <label class="field-label">${isBuyer ? "UB SSO Email / NIM" : "Email Tenant / ID Kantin"}</label>
+              <input id="loginIdInput" class="input" type="text" value="${isBuyer ? state.buyer.nim : "tenant.mbakyanti@ub.ac.id"}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Kata Sandi</label>
+              <input class="input" type="password" value="••••••••••••" />
+            </div>
+            <button class="btn-primary" onclick="handleLoginSubmit()">
+              ${isBuyer ? "Masuk dengan SSO UB" : "Masuk ke Dashboard Tenant"}
+            </button>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <p class="muted">Butuh bantuan akses akun? <strong style="color:var(--primary-dark);">Hubungi IT Support FILKOM UB</strong></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBuyer() {
+      let bodyHtml = "";
+      let headerTitle = "E-Canteen FILKOM UB";
+      let headerSub = `Halo, ${state.buyer.name.split(" ")[0]}`;
+
+      if (state.showCartModal) {
+        headerTitle = "Keranjang & QRIS";
+        headerSub = "Ringkasan Pesanan";
+        bodyHtml = renderBuyerCart();
+      } else if (state.selectedTenantId) {
+        const tenant = state.tenants.find((t) => t.id === state.selectedTenantId);
+        headerTitle = tenant ? tenant.name : "Detail Tenant";
+        headerSub = tenant ? tenant.building : "";
+        bodyHtml = renderBuyerTenantDetail(tenant);
+      } else if (state.buyerTab === "home") {
+        bodyHtml = renderBuyerHome();
+      } else if (state.buyerTab === "orders") {
+        headerTitle = "Pesanan & Nota QR";
+        headerSub = "Pantau status masak & ambil";
+        bodyHtml = renderBuyerOrders();
+      } else if (state.buyerTab === "profile") {
+        headerTitle = "Profil Pembeli";
+        headerSub = "Akun Mahasiswa UB";
+        bodyHtml = renderBuyerProfile();
+      }
+
+      const cartQty = getCartCount();
+      const activeOrderCount = state.orders.filter(
+        (o) => o.nim === state.buyer.nim && o.status !== "Selesai"
+      ).length;
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            ${(state.selectedTenantId || state.showCartModal) ? `
+              <button class="icon-btn" onclick="closeBuyerSubpage()">← Kembali</button>
+            ` : ""}
+            <div>
+              <div class="topbar-title">${headerTitle}</div>
+              <div class="topbar-sub">${headerSub}</div>
+            </div>
+          </div>
+          <button class="icon-btn accent" onclick="openCartModal()">
+            🛒 ${cartQty > 0 ? `${cartQty} • ${formatRp(getCartTotal())}` : "Keranjang"}
+          </button>
+        </div>
+
+        <div class="scroll-content">${bodyHtml}</div>
+
+        <div class="bottom-nav">
+          <button class="nav-item ${!state.selectedTenantId && !state.showCartModal && state.buyerTab === "home" ? "active" : ""}" onclick="setBuyerTab('home')">
+            <span>🏠</span>
+            <span>Beranda</span>
+          </button>
+          <button class="nav-item ${!state.selectedTenantId && !state.showCartModal && state.buyerTab === "orders" ? "active" : ""}" onclick="setBuyerTab('orders')">
+            ${activeOrderCount > 0 ? `<span class="nav-dot"></span>` : ""}
+            <span>🧾</span>
+            <span>Pesanan</span>
+          </button>
+          <button class="nav-item ${!state.selectedTenantId && !state.showCartModal && state.buyerTab === "profile" ? "active" : ""}" onclick="setBuyerTab('profile')">
+            <span>👤</span>
+            <span>Profil</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBuyerHome() {
+      const q = state.buyerSearch.trim().toLowerCase();
+      const filteredTenants = state.tenants.filter((t) => {
+        const tenantMenus = state.menus.filter((m) => m.tenantId === t.id);
+        const matchTenant = t.name.toLowerCase().includes(q) || t.building.toLowerCase().includes(q);
+        const matchMenu = tenantMenus.some((m) => m.name.toLowerCase().includes(q));
+        const matchCat =
+          state.buyerCategory === "Semua" ||
+          tenantMenus.some((m) => m.category === state.buyerCategory);
+        return (!q || matchTenant || matchMenu) && matchCat;
+      });
+
+      return `
+        <div class="hero-box">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="badge badge-teal">Siap Pesan di Kampus</span>
+            <span class="badge badge-orange">QRIS Instan</span>
+          </div>
+          <div style="font-size:16px;font-weight:700;">Mau makan apa hari ini?</div>
+          <p class="muted">Pilih tenant kantin FILKOM UB, bayar QRIS, lalu tunjukkan QR saat ambil.</p>
+        </div>
+
+        <div class="field-group">
+          <input class="input" type="text" placeholder="Cari kantin atau menu (mis. Geprek, Kopi)..." value="${state.buyerSearch}" oninput="updateBuyerSearch(this.value)" />
+        </div>
+
+        <div class="chips-row">
+          ${["Semua", "Makanan Berat", "Minuman"].map((cat) => `
+            <button class="chip ${state.buyerCategory === cat ? "active" : ""}" onclick="setBuyerCategory('${cat}')">${cat}</button>
+          `).join("")}
+        </div>
+
+        ${filteredTenants.length === 0 ? `
+          <div class="card" style="text-align:center;">
+            <p class="muted">Tidak ada tenant atau menu yang cocok.</p>
+          </div>
+        ` : filteredTenants.map((t) => {
+          const availableCount = state.menus.filter((m) => m.tenantId === t.id && m.available).length;
+          return `
+            <div class="card" style="cursor:pointer;" onclick="openTenant('${t.id}')">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="badge badge-orange">${t.tag}</span>
+                <span class="muted">★ ${t.rating} • ${t.eta}</span>
+              </div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:2px;">${t.name}</div>
+              <div class="row-between">
+                <span class="muted">${t.building}</span>
+                <span class="badge badge-teal">${availableCount} menu tersedia</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderBuyerTenantDetail(tenant) {
+      if (!tenant) return "";
+      const tenantMenus = state.menus.filter((m) => m.tenantId === tenant.id);
+
+      return `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="badge badge-teal">${tenant.building}</span>
+            <span class="muted">Estimasi ${tenant.eta}</span>
+          </div>
+          <div style="font-size:16px;font-weight:700;">${tenant.name}</div>
+          <p class="muted">Pilih menu dan atur jumlah pesananmu langsung ke keranjang.</p>
+        </div>
+
+        ${tenantMenus.map((m) => {
+          const cartEntry = state.cart[m.id];
+          const qty = cartEntry ? cartEntry.qty : 0;
+          return `
+            <div class="menu-item" style="${!m.available ? "opacity:0.65;" : ""}">
+              <div class="row-gap" style="min-width:0;flex:1;">
+                <div class="menu-thumb">${m.emoji}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:14px;font-weight:700;">${m.name}</div>
+                  <div class="price">${formatRp(m.price)}</div>
+                  <span class="badge ${m.available ? "badge-green" : "badge-red"}" style="margin-top:4px;">
+                    ${m.available ? "Tersedia" : "Habis"}
+                  </span>
+                </div>
+              </div>
+
+              ${m.available ? `
+                <div class="qty-box">
+                  ${qty > 0 ? `
+                    <button class="qty-btn" onclick="changeCartQty('${m.id}', -1)">-</button>
+                    <span style="font-weight:700;font-size:13px;min-width:16px;text-align:center;">${qty}</span>
+                  ` : ""}
+                  <button class="qty-btn add" onclick="changeCartQty('${m.id}', 1)">+</button>
+                </div>
+              ` : `
+                <span class="muted" style="font-weight:600;">Stok kosong</span>
+              `}
+            </div>
+          `;
+        }).join("")}
+
+        ${getCartCount() > 0 ? `
+          <div style="margin-top:14px;">
+            <button class="btn-primary" onclick="openCartModal()">
+              Lanjut ke Keranjang & QRIS (${getCartCount()} item • ${formatRp(getCartTotal())})
+            </button>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function renderBuyerCart() {
+      const entries = Object.entries(state.cart).filter(([, v]) => v.qty > 0);
+      if (entries.length === 0) {
+        return `
+          <div class="card" style="text-align:center;padding:24px 16px;">
+            <div style="font-size:32px;margin-bottom:8px;">🛒</div>
+            <div style="font-weight:700;margin-bottom:4px;">Keranjang masih kosong</div>
+            <p class="muted" style="margin-bottom:14px;">Tambahkan menu dari tenant kantin terlebih dahulu.</p>
+            <button class="btn-primary" onclick="closeBuyerSubpage()">Cari Menu Kantin</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card">
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Daftar Item Pesanan</div>
+          ${entries.map(([menuId, entry]) => {
+            const m = state.menus.find((item) => item.id === menuId);
+            if (!m) return "";
+            return `
+              <div class="list-row">
+                <div>
+                  <div style="font-weight:700;">${m.name}</div>
+                  <div class="muted">${formatRp(m.price)} × ${entry.qty}</div>
+                </div>
+                <div class="row-gap">
+                  <span class="price">${formatRp(m.price * entry.qty)}</span>
+                  <button class="qty-btn" onclick="changeCartQty('${m.id}', -1)">-</button>
+                  <button class="qty-btn add" onclick="changeCartQty('${m.id}', 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card">
+          <div class="field-group">
+            <label class="field-label">Metode Pengambilan</label>
+            <select class="select" onchange="updateCheckoutPickup(this.value)">
+              <option value="Takeaway" ${state.checkoutPickup === "Takeaway" ? "selected" : ""}>Takeaway</option>
+              <option value="Makan di Tempat" ${state.checkoutPickup === "Makan di Tempat" ? "selected" : ""}>Makan di Tempat</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Catatan untuk Penjual (opsional)</label>
+            <input class="input" type="text" placeholder="Contoh: Pedas, tanpa es batu" value="${state.checkoutNote}" oninput="updateCheckoutNote(this.value)" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="muted">Metode Pembayaran</span>
+            <span class="badge badge-teal">QRIS Kampus</span>
+          </div>
+          <div class="row-between" style="margin-bottom:12px;">
+            <span style="font-weight:700;">Total Pembayaran</span>
+            <span style="font-size:17px;font-weight:800;color:var(--accent-dark);">${formatRp(getCartTotal())}</span>
+          </div>
+          <button class="btn-accent" onclick="payWithQris()">Bayar Sekarang via QRIS</button>
+        </div>
+      `;
+    }
+
+    function renderBuyerOrders() {
+      const myOrders = state.orders.filter((o) => o.nim === state.buyer.nim);
+      if (myOrders.length === 0) {
+        return `
+          <div class="card" style="text-align:center;">
+            <p class="muted">Belum ada pesanan aktif atas akun ini.</p>
+          </div>
+        `;
+      }
+
+      return myOrders.map((o) => {
+        const statusBadge =
+          o.status === "Selesai" ? "badge-green" :
+          o.status === "Siap Diambil" ? "badge-orange" : "badge-teal";
+        const qrCells = generateQrPattern(`${o.id}|${o.nim}|${o.total}`);
+
+        return `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <strong style="font-size:15px;">${o.id}</strong>
+              <span class="badge ${statusBadge}">${o.status}</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">${o.tenantName} • ${o.pickup} • ${o.time}</div>
+
+            ${o.items.map((it) => `
+              <div class="list-row">
+                <div>
+                  <span style="font-weight:600;">${it.qty}x ${it.name}</span>
+                  ${it.note ? `<div class="muted">Catatan: ${it.note}</div>` : ""}
+                </div>
+                <span class="muted">${formatRp(it.price * it.qty)}</span>
+              </div>
+            `).join("")}
+
+            <div class="row-between" style="margin-top:8px;">
+              <span style="font-weight:700;">Total</span>
+              <span class="price">${formatRp(o.total)}</span>
+            </div>
+
+            ${o.status !== "Selesai" ? `
+              <div class="qr-box">
+                <div style="font-size:12px;font-weight:700;color:var(--primary-dark);margin-bottom:8px;">Nota QR Pengambilan Pesanan</div>
+                <div class="qr-frame">
+                  <div class="qr-matrix">
+                    ${qrCells.map((on) => `<div class="qr-cell ${on ? "on" : "off"}"></div>`).join("")}
+                  </div>
+                </div>
+                <div style="font-size:13px;font-weight:800;letter-spacing:0.5px;">${o.id}</div>
+                <div class="muted">Tunjukkan QR ini ke penjual saat pesanan siap diambil</div>
+              </div>
+            ` : `
+              <div class="badge badge-green" style="margin-top:10px;width:100%;text-align:center;padding:8px;">
+                Pesanan telah diverifikasi & selesai diambil
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBuyerProfile() {
+      return `
+        <div class="card">
+          <div style="font-size:16px;font-weight:700;margin-bottom:4px;">${state.buyer.name}</div>
+          <div class="muted">NIM: ${state.buyer.nim}</div>
+          <div class="muted">Program Studi: Teknik Informatika • FILKOM UB</div>
+        </div>
+
+        <div class="card">
+          <button class="btn-secondary" style="margin-bottom:10px;" onclick="switchRoleQuick('vendor')">
+            Beralih ke Mode Penjual (Tenant)
+          </button>
+          <button class="btn-primary" onclick="logoutToLogin()">Keluar Akun</button>
+        </div>
+      `;
+    }
+
+    function renderVendor() {
+      let bodyHtml = "";
+      let title = state.vendor.tenantName;
+      let sub = state.vendor.location;
+
+      if (state.showQrScanner) {
+        title = "Verifikasi Nota QR";
+        sub = "Scan atau cek kode pesanan";
+        bodyHtml = renderVendorQrScanner();
+      } else if (state.vendorTab === "queue") {
+        title = state.vendor.tenantName;
+        sub = "Dashboard Antrean Pesanan";
+        bodyHtml = renderVendorQueue();
+      } else if (state.vendorTab === "stock") {
+        title = "Kelola Stok Menu";
+        sub = state.vendor.tenantName;
+        bodyHtml = renderVendorStock();
+      } else if (state.vendorTab === "profile") {
+        title = "Profil Tenant";
+        sub = "Pengaturan & Ringkasan Toko";
+        bodyHtml = renderVendorProfile();
+      }
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            ${state.showQrScanner ? `
+              <button class="icon-btn" onclick="closeVendorScanner()">← Kembali</button>
+            ` : ""}
+            <div>
+              <div class="topbar-title">${title}</div>
+              <div class="topbar-sub">${sub}</div>
+            </div>
+          </div>
+          ${!state.showQrScanner ? `
+            <div class="row-gap">
+              <span class="badge ${state.vendor.isOpen ? "badge-green" : "badge-red"}">${state.vendor.isOpen ? "Buka" : "Tutup"}</span>
+              <button class="icon-btn primary" onclick="openVendorScanner()">Scan QR</button>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="scroll-content">${bodyHtml}</div>
+
+        <div class="bottom-nav">
+          <button class="nav-item ${!state.showQrScanner && state.vendorTab === "queue" ? "active" : ""}" onclick="setVendorTab('queue')">
+            <span>📋</span>
+            <span>Antrean</span>
+          </button>
+          <button class="nav-item ${!state.showQrScanner && state.vendorTab === "stock" ? "active" : ""}" onclick="setVendorTab('stock')">
+            <span>🍽️</span>
+            <span>Stok Menu</span>
+          </button>
+          <button class="nav-item ${!state.showQrScanner && state.vendorTab === "profile" ? "active" : ""}" onclick="setVendorTab('profile')">
+            <span>🏪</span>
+            <span>Profil</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderVendorQueue() {
+      const filters = ["Masuk", "Dimasak", "Siap Diambil"];
+      const list = state.orders.filter(
+        (o) => o.tenantId === "t1" && o.status === state.vendorQueueFilter
+      );
+
+      return `
+        <div class="chips-row">
+          ${filters.map((f) => {
+            const count = state.orders.filter((o) => o.tenantId === "t1" && o.status === f).length;
+            return `
+              <button class="chip ${state.vendorQueueFilter === f ? "active" : ""}" onclick="setVendorQueueFilter('${f}')">
+                ${f} (${count})
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        ${list.length === 0 ? `
+          <div class="card" style="text-align:center;">
+            <p class="muted">Tidak ada pesanan pada status "${state.vendorQueueFilter}".</p>
+          </div>
+        ` : list.map((o) => `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <div>
+                <strong style="font-size:15px;">${o.id}</strong>
+                <span class="muted"> • ${o.time}</span>
+              </div>
+              <span class="badge badge-orange">${o.pickup}</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">Pembeli: <strong>${o.buyerName}</strong></div>
+
+            ${o.items.map((it) => `
+              <div class="list-row">
+                <div>
+                  <div style="font-weight:700;">${it.qty}x ${it.name}</div>
+                  ${it.note ? `<div class="muted">Catatan: ${it.note}</div>` : ""}
+                </div>
+                <span class="price">${formatRp(it.price * it.qty)}</span>
+              </div>
+            `).join("")}
+
+            <div style="margin-top:10px;">
+              ${o.status === "Masuk" ? `
+                <button class="btn-primary" onclick="updateOrderStatus('${o.id}', 'Dimasak')">Mulai Masak</button>
+              ` : ""}
+              ${o.status === "Dimasak" ? `
+                <button class="btn-accent" onclick="updateOrderStatus('${o.id}', 'Siap Diambil')">Siap Diambil</button>
+              ` : ""}
+              ${o.status === "Siap Diambil" ? `
+                <button class="btn-secondary" onclick="openVendorScanner('${o.id}')">Verifikasi QR Pengambilan</button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderVendorStock() {
+      const cats = ["Semua", "Makanan Berat", "Minuman"];
+      const q = state.vendorStockSearch.trim().toLowerCase();
+      const items = state.menus.filter((m) => {
+        const isTenant = m.tenantId === "t1";
+        const matchCat = state.vendorStockCategory === "Semua" || m.category === state.vendorStockCategory;
+        const matchSearch = !q || m.name.toLowerCase().includes(q);
+        return isTenant && matchCat && matchSearch;
+      });
+
+      return `
+        <div class="field-group">
+          <input class="input" type="text" placeholder="Cari menu..." value="${state.vendorStockSearch}" oninput="updateVendorStockSearch(this.value)" />
+        </div>
+
+        <div class="chips-row">
+          ${cats.map((c) => `
+            <button class="chip ${state.vendorStockCategory === c ? "active" : ""}" onclick="setVendorStockCategory('${c}')">${c}</button>
+          `).join("")}
+        </div>
+
+        ${items.map((m) => `
+          <div class="menu-item">
+            <div class="row-gap" style="min-width:0;flex:1;">
+              <div class="menu-thumb">${m.emoji}</div>
+              <div style="min-width:0;">
+                <div style="font-size:14px;font-weight:700;">${m.name}</div>
+                <div class="price">${formatRp(m.price)}</div>
+                <span class="badge ${m.available ? "badge-green" : "badge-red"}" style="margin-top:4px;">
+                  ${m.available ? "Tersedia" : "Habis"}
+                </span>
+              </div>
+            </div>
+
+            <label class="switch" title="Ubah ketersediaan menu">
+              <input type="checkbox" ${m.available ? "checked" : ""} onchange="toggleMenuStock('${m.id}')" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderVendorQrScanner() {
+      const targetOrder = state.orders.find(
+        (o) => o.id.toLowerCase() === (state.scannedOrderId || "").toLowerCase()
+      );
+      const previewQr = targetOrder ? generateQrPattern(`${targetOrder.id}|${targetOrder.nim}|${targetOrder.total}`) : null;
+
+      return `
+        <div class="card">
+          <div class="qr-box" style="margin-top:0;">
+            <div style="font-weight:700;margin-bottom:6px;">Arahkan kamera ke QR Nota pembeli</div>
+            <p class="muted" style="margin-bottom:10px;">Pilih pesanan aktif untuk simulasi scan atau masukkan kode pesanan di bawah.</p>
+            <div class="row-gap" style="justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+              ${state.orders.filter((o) => o.tenantId === "t1" && o.status !== "Selesai").map((o) => `
+                <button class="chip ${state.scannedOrderId === o.id ? "active" : ""}" onclick="selectScannedOrder('${o.id}')">
+                  Scan ${o.id}
+                </button>
+              `).join("")}
+            </div>
+            ${previewQr ? `
+              <div class="qr-frame" style="width:132px;height:132px;margin-bottom:4px;">
+                <div class="qr-matrix">
+                  ${previewQr.map((on) => `<div class="qr-cell ${on ? "on" : "off"}"></div>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Atau masukkan kode pesanan (mis. #UB-8821)</label>
+            <div class="row-gap">
+              <input class="input" type="text" placeholder="#UB-8821" value="${state.manualQrInput}" oninput="updateManualQrInput(this.value)" />
+              <button class="icon-btn primary" onclick="checkManualQrCode()">Cek</button>
+            </div>
+          </div>
+        </div>
+
+        ${targetOrder ? `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <strong style="font-size:15px;">${targetOrder.id}</strong>
+              <span class="badge badge-orange">${targetOrder.status}</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">Pembeli: <strong>${targetOrder.buyerName}</strong> • ${targetOrder.pickup}</div>
+            ${targetOrder.items.map((it) => `
+              <div class="list-row">
+                <span>${it.qty}x ${it.name}</span>
+                <span class="price">${formatRp(it.price * it.qty)}</span>
+              </div>
+            `).join("")}
+            <div style="margin-top:12px;">
+              <button class="btn-primary" onclick="confirmPickupOrder('${targetOrder.id}')">Konfirmasi Pengambilan</button>
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function renderVendorProfile() {
+      return `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <div style="font-size:16px;font-weight:700;">${state.vendor.tenantName}</div>
+              <div class="muted">${state.vendor.location}</div>
+              <div class="muted">Jam Operasional: ${state.vendor.hours}</div>
+            </div>
+            <label class="switch" title="Status Buka / Tutup Tenant">
+              <input type="checkbox" ${state.vendor.isOpen ? "checked" : ""} onchange="toggleVendorOpen()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <span class="badge ${state.vendor.isOpen ? "badge-green" : "badge-red"}">
+            ${state.vendor.isOpen ? "Status: Buka Menerima Pesanan" : "Status: Tutup Sementara"}
+          </span>
+        </div>
+
+        <div class="hero-box">
+          <div class="muted">Ringkasan Hari Ini</div>
+          <div style="font-size:20px;font-weight:800;color:var(--primary-dark);margin-top:2px;">
+            Pesanan Selesai Hari Ini: ${state.vendor.completedToday}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="list-row"><span>Jam Operasional</span><span class="muted">${state.vendor.hours}</span></div>
+          <div class="list-row"><span>Riwayat Pesanan Selesai</span><span class="muted">${state.orders.filter((o) => o.status === "Selesai").length} pesanan baru</span></div>
+          <div class="list-row"><span>Bantuan Tenant</span><span class="muted">Admin Kantin FILKOM UB</span></div>
+        </div>
+
+        <div class="card">
+          <button class="btn-secondary" style="margin-bottom:10px;" onclick="switchRoleQuick('buyer')">
+            Beralih ke Mode Pembeli
+          </button>
+          <button class="btn-primary" onclick="logoutToLogin()">Keluar Akun</button>
+        </div>
+      `;
+    }
+
+    function setLoginRole(role) {
+      state.loginRole = role;
+      render();
+    }
+
+    function handleLoginSubmit() {
+      const inputEl = document.getElementById("loginIdInput");
+      if (state.loginRole === "buyer") {
+        if (inputEl && inputEl.value.trim()) {
+          state.buyer.nim = inputEl.value.trim();
+        }
+        state.screen = "buyer";
+        state.buyerTab = "home";
+        state.selectedTenantId = null;
+        state.showCartModal = false;
+        showToast("Berhasil masuk sebagai Pembeli");
+      } else {
+        state.screen = "vendor";
+        state.vendorTab = "queue";
+        state.showQrScanner = false;
+        showToast("Berhasil masuk ke Dashboard Tenant");
+      }
+      render();
+    }
+
+    function switchRoleQuick(role) {
+      state.showCartModal = false;
+      state.selectedTenantId = null;
+      state.showQrScanner = false;
+      if (role === "buyer") {
+        state.screen = "buyer";
+        state.buyerTab = "home";
+      } else {
+        state.screen = "vendor";
+        state.vendorTab = "queue";
+      }
+      showToast(role === "buyer" ? "Mode Pembeli aktif" : "Mode Penjual aktif");
+      render();
+    }
+
+    function logoutToLogin() {
+      state.screen = "login";
+      state.showCartModal = false;
+      state.selectedTenantId = null;
+      state.showQrScanner = false;
+      render();
+    }
+
+    function setBuyerTab(tab) {
+      state.showCartModal = false;
+      state.selectedTenantId = null;
+      state.buyerTab = tab;
+      render();
+    }
+
+    function openTenant(tenantId) {
+      state.showCartModal = false;
+      state.selectedTenantId = tenantId;
+      render();
+    }
+
+    function openCartModal() {
+      state.showCartModal = true;
+      render();
+    }
+
+    function closeBuyerSubpage() {
+      if (state.showCartModal) {
+        state.showCartModal = false;
+      } else if (state.selectedTenantId) {
+        state.selectedTenantId = null;
+      }
+      render();
+    }
+
+    function updateBuyerSearch(val) {
+      state.buyerSearch = val;
+      render();
+    }
+
+    function setBuyerCategory(cat) {
+      state.buyerCategory = cat;
+      render();
+    }
+
+    function changeCartQty(menuId, delta) {
+      const menu = state.menus.find((m) => m.id === menuId);
+      if (!menu || !menu.available) return;
+      const current = state.cart[menuId] ? state.cart[menuId].qty : 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete state.cart[menuId];
+      } else {
+        state.cart[menuId] = { qty: next };
+      }
+      render();
+    }
+
+    function updateCheckoutPickup(val) {
+      state.checkoutPickup = val;
+    }
+
+    function updateCheckoutNote(val) {
+      state.checkoutNote = val;
+    }
+
+    function payWithQris() {
+      const entries = Object.entries(state.cart).filter(([, v]) => v.qty > 0);
+      if (entries.length === 0) return;
+
+      const firstMenu = state.menus.find((m) => m.id === entries[0][0]);
+      const tenantId = firstMenu ? firstMenu.tenantId : "t1";
+      const tenant = state.tenants.find((t) => t.id === tenantId) || state.tenants[0];
+
+      const items = entries.map(([menuId, v]) => {
+        const m = state.menus.find((item) => item.id === menuId);
+        return {
+          name: m.name,
+          qty: v.qty,
+          price: m.price,
+          note: state.checkoutNote.trim()
+        };
+      });
+
+      const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+      const orderNum = 8823 + state.orders.length;
+      const newOrder = {
+        id: `#UB-${orderNum}`,
+        buyerName: state.buyer.name,
+        nim: state.buyer.nim,
+        tenantId: tenant.id,
+        tenantName: tenant.name,
+        pickup: state.checkoutPickup,
+        status: "Masuk",
+        items,
+        total,
+        time: "Baru saja"
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = {};
+      state.checkoutNote = "";
+      state.showCartModal = false;
+      state.selectedTenantId = null;
+      state.buyerTab = "orders";
+      showToast(`Pembayaran QRIS berhasil! Pesanan ${newOrder.id} masuk antrean`);
+      render();
+    }
+
+    function setVendorTab(tab) {
+      state.showQrScanner = false;
+      state.vendorTab = tab;
+      render();
+    }
+
+    function setVendorQueueFilter(status) {
+      state.vendorQueueFilter = status;
+      render();
+    }
+
+    function updateOrderStatus(orderId, nextStatus) {
+      const target = state.orders.find((o) => o.id === orderId);
+      if (target) {
+        target.status = nextStatus;
+        state.vendorQueueFilter = nextStatus;
+        showToast(`Pesanan ${orderId} diubah ke "${nextStatus}"`);
+        render();
+      }
+    }
+
+    function updateVendorStockSearch(val) {
+      state.vendorStockSearch = val;
+      render();
+    }
+
+    function setVendorStockCategory(cat) {
+      state.vendorStockCategory = cat;
+      render();
+    }
+
+    function toggleMenuStock(menuId) {
+      const menu = state.menus.find((m) => m.id === menuId);
+      if (menu) {
+        menu.available = !menu.available;
+        showToast(`${menu.name}: ${menu.available ? "Tersedia" : "Habis"}`);
+        render();
+      }
+    }
+
+    function openVendorScanner(orderId = null) {
+      state.showQrScanner = true;
+      if (orderId) {
+        state.scannedOrderId = orderId;
+        state.manualQrInput = orderId;
+      } else {
+        const readyOrder = state.orders.find((o) => o.tenantId === "t1" && o.status !== "Selesai");
+        state.scannedOrderId = readyOrder ? readyOrder.id : null;
+      }
+      render();
+    }
+
+    function closeVendorScanner() {
+      state.showQrScanner = false;
+      render();
+    }
+
+    function selectScannedOrder(orderId) {
+      state.scannedOrderId = orderId;
+      state.manualQrInput = orderId;
+      render();
+    }
+
+    function updateManualQrInput(val) {
+      state.manualQrInput = val;
+    }
+
+    function checkManualQrCode() {
+      const code = state.manualQrInput.trim();
+      if (!code) return;
+      const found = state.orders.find((o) => o.id.toLowerCase() === code.toLowerCase());
+      if (found) {
+        state.scannedOrderId = found.id;
+        showToast(`Nota ${found.id} ditemukan`);
+      } else {
+        showToast("Kode pesanan tidak ditemukan");
+      }
+      render();
+    }
+
+    function confirmPickupOrder(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (order) {
+        order.status = "Selesai";
+        state.vendor.completedToday += 1;
+        state.showQrScanner = false;
+        state.vendorTab = "queue";
+        showToast(`Pengambilan ${orderId} dikonfirmasi & selesai`);
+        render();
+      }
+    }
+
+    function toggleVendorOpen() {
+      state.vendor.isOpen = !state.vendor.isOpen;
+      showToast(`Status tenant: ${state.vendor.isOpen ? "Buka" : "Tutup"}`);
+      render();
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      let html = "";
+      if (state.screen === "login") {
+        html = renderLogin();
+      } else if (state.screen === "buyer") {
+        html = renderBuyer();
+      } else {
+        html = renderVendor();
+      }
+
+      if (state.toastMsg) {
+        html += `<div class="toast">${state.toastMsg}</div>`;
+      }
+
+      root.innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
